@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Louis Esangbedo — Finance & AI Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, confident studio portfolio — a finance analyst who builds agents.
+   IDEA: an issue of a printed portfolio: big tight grotesk, mono captions, one dark band.
+   PICTURE: generated project "covers" (each project its own palette) standing in for photography.
+   COLOUR and TYPE: charcoal on near-white, with Dark and Oxblood skins; Inter Tight + DM Mono.
+   LAYOUT: sticky header, centered display lists, split sections, dark CTA + footer with giant name. */
+:root{--bg:#f3f3f3;--bg2:#fff;--ink:#3e3e3e;--mute:#8b8b8b;--line:rgba(0,0,0,.12);--deep:#404040;--on:#fff;--card:#fff;--soft:#ececec;--proc:#4a4a4a;--procOn:#1e1e1e;
+--sans:'Inter Tight',Helvetica,Arial,sans-serif;--mono:'DM Mono',ui-monospace,Menlo,monospace;--ease:cubic-bezier(.7,0,.2,1);--pad:clamp(18px,3vw,32px)}
+html[data-skin=dark]{--bg:#0e0e0e;--bg2:#171717;--ink:#ececec;--mute:#8e8e8e;--line:rgba(255,255,255,.14);--deep:#1d1d1d;--on:#f2f2f2;--card:#1c1c1c;--soft:#222;--proc:#2a2a2a;--procOn:#ececec}
+html[data-skin=oxblood]{--bg:#4a161a;--bg2:#561d21;--ink:#f4e7da;--mute:#c8a69c;--line:rgba(244,231,218,.18);--deep:#3a0f12;--on:#f4e7da;--card:#43141a;--soft:#5d2327;--proc:#62262b;--procOn:#2c0a0d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background .5s,color .5s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+svg text:not([font-family]){font-family:var(--sans)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font-family:var(--mono)}
+.lbl{font:400 14px var(--mono);color:var(--mute)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.grad{background:radial-gradient(ellipse 70% 60% at 50% 42%,var(--bg2),var(--bg))}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:var(--bg2);height:76px;transition:background .5s}
+.hd{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);gap:20px}
+.logo{font:700 20px var(--sans);letter-spacing:-.06em;text-transform:uppercase;white-space:nowrap}
+nav{display:flex;align-items:center;gap:32px;font:400 15px var(--mono)}
+nav a{padding:6px 0;border-bottom:1px solid transparent;white-space:nowrap}
+nav a.on{border-color:currentColor}
+nav a:hover{border-color:var(--mute)}
+.th{display:flex;gap:6px;align-items:center;color:var(--mute)}
+.th button{font:400 15px var(--mono);color:var(--mute);padding:6px 0}
+.th button[aria-pressed=true]{color:var(--ink)}
+#mb{display:none;font:400 15px var(--mono);height:44px}
+@media(max-width:880px){
+ #mb{display:block}
+ nav{position:fixed;left:0;right:0;top:76px;background:var(--bg2);flex-direction:column;align-items:flex-start;gap:6px;padding:16px var(--pad) 28px;font:600 34px var(--sans);letter-spacing:-.05em;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.35s var(--ease);border-bottom:1px solid var(--line)}
+ nav.open{opacity:1;transform:none;pointer-events:auto}
+ nav a{border:0}
+ .th{margin-top:14px}
+}
+
+/* type */
+.h-xl{font:500 clamp(52px,9.4vw,112px)/.9 var(--sans);letter-spacing:-.065em;text-transform:uppercase;margin:0}
+.h-l{font:600 clamp(38px,6vw,72px)/.92 var(--sans);letter-spacing:-.06em;text-transform:uppercase;margin:0;text-wrap:balance}
+.h-m{font:600 clamp(30px,4.2vw,50px)/.95 var(--sans);letter-spacing:-.055em;text-transform:uppercase;margin:0}
+.tc{text-align:center}
+.caret{display:inline-block;width:.05em;min-width:2px;height:.8em;background:currentColor;margin-left:.04em;vertical-align:-.02em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{font:500 clamp(19px,2vw,23px)/1.18 var(--sans);letter-spacing:-.025em;color:var(--mute);max-width:520px}
+
+/* buttons */
+.btns{display:flex;gap:20px;flex-wrap:wrap}
+.btn{font:500 15px var(--mono);height:54px;padding:0 28px;min-width:150px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg2);transition:background .3s,color .3s,transform .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:var(--ink)}
+.btn.o:hover{background:var(--ink);color:var(--bg2)}
+.deep .btn{background:transparent;border-color:var(--on);color:var(--on)}
+.deep .btn:hover{background:var(--on);color:var(--deep)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* preloader */
+#ld{position:fixed;inset:0;z-index:100;pointer-events:none}
+#ld .lds{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr)}
+#ld .lds i{background:var(--bg2);transition:transform 1s var(--ease) calc(var(--k)*90ms)}
+#ld.done .lds i{transform:translateY(-101%)}
+#ld .ldt{position:absolute;left:var(--pad);bottom:28px;font:400 14px var(--mono);color:var(--mute);transition:opacity .4s}
+#ld .ldn{position:absolute;right:var(--pad);bottom:6px;font:300 clamp(80px,16vw,200px)/1 var(--sans);letter-spacing:-.07em;transition:opacity .4s}
+#ld.done .ldt,#ld.done .ldn{opacity:0}
+
+/* home hero */
+.hero{display:grid;grid-template-columns:42.5% 1fr;min-height:calc(100svh - 76px);background:var(--bg)}
+.pt{position:relative;overflow:hidden;background:#232323}
+.pt svg,.pt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hn{display:flex;flex-direction:column;justify-content:flex-end;padding:40px 20px 72px}
+.hn h1{font:700 clamp(54px,8.6vw,124px)/.84 var(--sans);letter-spacing:-.065em;text-transform:uppercase;margin:0}
+.hn p{font:500 clamp(15px,1.6vw,19px) var(--mono);text-transform:uppercase;margin:22px 0 0;letter-spacing:.01em}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.pt{height:62svh}.hn{padding:28px var(--pad) 48px}}
+.stm{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:80px var(--pad)}
+.stm h2{font:600 clamp(36px,6.2vw,72px)/.9 var(--sans);letter-spacing:-.065em;text-transform:uppercase;text-align:center;margin:0}
+.stm h2 span{display:block}
+.stm .btn{background:var(--ink);color:var(--bg2)}
+
+/* featured */
+.feat{display:grid;grid-template-columns:41% 1fr}
+.fl{background:var(--bg2);padding:96px var(--pad)}
+.fl>div{position:sticky;top:150px;max-width:320px}
+.fl p{font:500 20px/1.2 var(--sans);letter-spacing:-.025em;color:var(--mute);margin:26px 0 30px}
+.frs{background:var(--bg);padding:92px var(--pad) 110px;display:flex;flex-direction:column;gap:20px}
+.fr{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:4px}
+.fn{font:200 clamp(52px,6vw,68px)/1 var(--sans);letter-spacing:-.06em}
+.fc{display:grid;grid-template-columns:104px 1fr 44px;align-items:center;gap:24px;background:var(--card);border-radius:14px;padding:12px 24px 12px 12px;transition:transform .5s var(--ease),box-shadow .5s}
+.fc:hover{transform:translateX(8px);box-shadow:0 18px 40px -22px rgba(0,0,0,.35)}
+.ft{display:block;aspect-ratio:1;border-radius:8px;overflow:hidden}
+.ft svg{width:100%;height:100%;display:block}
+.fx b{display:block;font:600 clamp(20px,2.3vw,26px)/.95 var(--sans);letter-spacing:-.05em;text-transform:uppercase}
+.fx i{display:block;font:400 15px var(--mono);font-style:normal;color:var(--mute);margin-top:8px}
+.fa{width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:.3s}
+.fc:hover .fa{background:var(--ink);color:var(--card)}
+@media(max-width:860px){.feat{grid-template-columns:1fr}.fl{padding:64px var(--pad) 40px}.fl>div{position:static}.frs{padding-top:40px}}
+@media(max-width:520px){.fr{grid-template-columns:1fr}.fn{font-size:40px}.fc{grid-template-columns:72px 1fr 40px;gap:14px;padding-right:14px}.fa{width:40px;height:40px}}
+
+/* work list */
+.work{padding:72px var(--pad) 140px;min-height:100svh}
+.wl{list-style:none;margin:84px 0 0;padding:0;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2.4vw,30px)}
+.wl a{display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .4s}
+.wt{font:600 clamp(26px,4.2vw,46px)/1 var(--sans);letter-spacing:-.055em;text-transform:uppercase}
+.w{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;overflow:hidden;height:1em;vertical-align:top}
+.ch>span{display:block;transition:transform .5s var(--ease);transition-delay:calc(var(--i)*16ms)}
+.wl a:hover .ch>span,.wl a:focus-visible .ch>span{transform:translateY(-100%)}
+.wm{font:400 15px var(--mono);color:var(--mute);margin-top:10px;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--ease),opacity .45s}
+.wl a:hover .wm,.wl a:focus-visible .wm{max-height:30px;opacity:1}
+@media(hover:hover) and (pointer:fine){.wl:hover a{opacity:.32}.wl a:hover{opacity:1}.wl a{cursor:none}}
+@media(hover:none),(pointer:coarse){.wm{max-height:30px;opacity:1;margin-top:6px}}
+#pv{position:fixed;left:0;top:0;width:210px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transition:opacity .35s;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+#pv svg{width:100%;height:100%;display:block}
+#pv.show{opacity:1}
+#vc{position:fixed;left:0;top:0;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);color:#111;font:500 14px var(--mono);display:grid;place-items:center;pointer-events:none;z-index:41;transition:transform .25s var(--ease)}
+
+/* CTA + footer */
+.deep{background:var(--deep);color:var(--on);transition:background .5s}
+.cta{padding:clamp(90px,13vw,150px) var(--pad);display:flex;flex-direction:column;align-items:center;gap:40px;text-align:center}
+.cta h2{max-width:700px}
+.cta .sm{display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:16px}
+.cta .sm span{font:400 15px var(--mono);opacity:.75}
+.cta .sm a{font:500 19px var(--sans);letter-spacing:-.02em;border-bottom:1px solid currentColor}
+footer{border-top:1px solid rgba(255,255,255,.14);overflow:hidden}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding:56px var(--pad) 40px}
+.fg p{font:500 19px/1.15 var(--sans);letter-spacing:-.025em;margin:0 0 18px;max-width:330px}
+.fg .em{font:400 14px var(--mono);border-bottom:1px solid currentColor;overflow-wrap:anywhere}
+.fg h4{font:400 14px var(--mono);opacity:.6;margin:0 0 16px}
+.fg ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.fg li a{font:500 19px/1.2 var(--sans);letter-spacing:-.02em}
+.fg li a:hover{opacity:.6}
+.fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px var(--pad);font:400 14px var(--mono);opacity:.75}
+.giant{font:700 100px/.8 var(--sans);letter-spacing:-.065em;text-transform:uppercase;white-space:nowrap;padding:28px var(--pad) 0;margin-bottom:-.1em}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
+
+/* about */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);height:calc(100svh - 76px);min-height:620px;padding-left:var(--pad);padding-right:var(--pad);background:var(--bg);overflow:hidden}
+.abt{align-self:center;max-width:440px}
+.abt .lead{margin:28px 0}
+.abt .lead+.lead{margin-top:-8px}
+.mq{display:grid;grid-template-columns:1fr 1fr;gap:14px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+.mqc .tr{display:flex;flex-direction:column;gap:14px;animation:up 46s linear infinite}
+.mqc.dn .tr{animation-direction:reverse;animation-duration:54s}
+.mq:hover .tr{animation-play-state:paused}
+.mqc a{display:block;border-radius:10px;overflow:hidden;aspect-ratio:var(--ar,4/5)}
+.mqc svg{width:100%;height:100%;display:block}
+@keyframes up{to{transform:translateY(calc(-50% - 7px))}}
+@media(max-width:760px){.ab{grid-template-columns:1fr;height:auto;padding-top:56px}.mq{height:70svh}}
+.wid{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);align-items:center;padding:110px var(--pad);background:var(--bg2)}
+.fan{position:relative;height:380px}
+.fcd{position:absolute;left:50%;top:50%;width:154px;aspect-ratio:3/4;margin:-103px 0 0 -77px;border-radius:14px;overflow:hidden;border:4px solid var(--card);box-shadow:0 24px 50px -20px rgba(0,0,0,.4);transition:transform 1.2s var(--ease)}
+.fcd svg{width:100%;height:100%;display:block}
+.fan.in .fcd{transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.svc{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:30px}
+.svc li{display:grid;grid-template-columns:90px 1fr;gap:12px}
+.svc .n{font:200 56px/.85 var(--sans);letter-spacing:-.06em}
+.svc h3{font:600 clamp(24px,2.7vw,32px)/1 var(--sans);letter-spacing:-.05em;text-transform:uppercase;margin:0 0 6px}
+.svc p{margin:0;color:var(--mute);font-size:16px;max-width:420px}
+@media(max-width:860px){.wid{grid-template-columns:1fr}.fan{height:300px;transform:scale(.82)}}
+.prc{padding:90px var(--pad) 110px;background:var(--bg2)}
+.pcs{display:grid;grid-template-columns:1fr 72px 1fr 72px 1fr;align-items:center;margin-top:38px}
+.pc{background:var(--proc);color:#f2f2f2;border-radius:18px;padding:26px 28px 30px;min-height:300px;display:flex;flex-direction:column;transition:background .6s,transform .6s var(--ease),box-shadow .6s}
+.pc.on{background:var(--procOn);transform:translateY(-8px);box-shadow:0 30px 50px -26px rgba(0,0,0,.55)}
+html[data-skin=dark] .pc.on{color:#111}
+.pc .lbl{color:inherit;opacity:.7}
+.pc h3{font:600 clamp(40px,5vw,62px)/.9 var(--sans);letter-spacing:-.06em;text-transform:uppercase;margin:auto 0 18px}
+.pc p{margin:0;font-size:17px;line-height:1.35}
+.ar{text-align:center;font-size:30px}
+@media(max-width:860px){.pcs{grid-template-columns:1fr}.ar{transform:rotate(90deg);padding:8px 0}.pc{min-height:230px}}
+.tls{padding:60px var(--pad) 110px;background:var(--bg2)}
+.tls h2{margin-top:14px}
+.stage{position:relative;height:260px;border-bottom:2px solid var(--ink);overflow:hidden;margin-top:10px}
+.pill{position:absolute;bottom:0;font:600 clamp(18px,2.2vw,25px)/1 var(--sans);letter-spacing:-.04em;text-transform:uppercase;padding:14px 18px;border-radius:12px;white-space:nowrap;opacity:0;transform-origin:50% 100%}
+.pill.a{background:var(--ink);color:var(--bg2)}
+.pill.b{border:2px solid var(--ink);background:var(--bg2)}
+.pill.c{background:var(--soft)}
+.stage.in .pill{animation:drop 1.1s var(--ease) both;animation-delay:var(--d)}
+@keyframes drop{0%{opacity:1;transform:translateY(-330px) rotate(0)}62%{transform:translateY(0) rotate(var(--r))}76%{transform:translateY(-18px) rotate(var(--r))}100%{opacity:1;transform:translateY(0) rotate(var(--r))}}
+
+/* contact */
+.ct{padding:90px var(--pad) 120px;background:var(--bg2)}
+.ct h1{font:500 clamp(48px,8.6vw,104px)/.95 var(--sans);letter-spacing:-.065em;margin:0}
+.ct>p{font-size:18px;color:var(--mute);margin:18px 0 64px}
+.cr{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.cr li{display:grid;grid-template-columns:220px 1fr;align-items:baseline}
+.cr a{font:600 clamp(24px,4.4vw,52px)/1.05 var(--sans);letter-spacing:-.055em;overflow-wrap:anywhere;transition:opacity .3s}
+.cr a:hover{opacity:.6}
+@media(max-width:700px){.cr li{grid-template-columns:1fr;gap:4px}}
+.cs{background:var(--bg);padding:100px var(--pad) 120px}
+.csg{display:grid;grid-template-columns:1.2fr 1fr;gap:40px 60px;align-items:start;margin-top:24px}
+.csg h2{font:500 clamp(40px,5.6vw,66px)/.98 var(--sans);letter-spacing:-.06em;margin:0}
+.csg>p{font-size:18px;line-height:1.5;margin:0}
+.px{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:54px}
+.px .big{font:500 clamp(64px,9vw,100px)/.9 var(--sans);letter-spacing:-.07em}
+.px .dur{font:400 15px/1.5 var(--mono);color:var(--mute)}
+.px>div{display:flex;align-items:center;gap:24px}
+.note{font-style:italic;color:var(--mute);max-width:600px;margin:30px 0 0;font-size:16px}
+.cov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.cov li{list-style:none;background:var(--card);padding:28px 26px 34px;min-height:300px;display:flex;flex-direction:column}
+.cov h3{font:500 28px/1 var(--sans);letter-spacing:-.045em;margin:auto 0 16px}
+.cov p{margin:0;color:var(--mute)}
+.cov,.hw ol{padding:0}
+.wh{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:80px}
+.wh h3{font:500 30px/1 var(--sans);letter-spacing:-.045em;margin:0 0 18px}
+.wh p{margin:0 0 14px;color:var(--mute);font-size:17px}
+.wh p a{color:var(--ink);border-bottom:1px solid currentColor}
+.hw ol{list-style:none;margin:0;display:grid;gap:0}
+.hw li{display:grid;grid-template-columns:48px 110px 1fr;gap:8px;padding:16px 0;border-top:1px solid var(--line)}
+.hw li b{font-weight:600}
+.hw li span:last-child{color:var(--mute)}
+@media(max-width:900px){.csg,.wh{grid-template-columns:1fr}.cov{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cov{grid-template-columns:1fr}.cov li{min-height:220px}.hw li{grid-template-columns:40px 1fr}.hw li span:last-child{grid-column:2}}
+
+/* project */
+.pj{padding:44px var(--pad) 90px;background:var(--bg2)}
+.back{font:400 15px var(--mono);display:inline-block;padding:10px 0}
+.pno{display:flex;gap:14px;margin:56px 0 14px}
+.pj h1{font:600 clamp(52px,10vw,132px)/.86 var(--sans);letter-spacing:-.065em;text-transform:uppercase;margin:0}
+.pj .intro{font:500 clamp(19px,2vw,24px)/1.28 var(--sans);letter-spacing:-.02em;max-width:880px;margin:40px 0 50px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid var(--line);padding-top:24px}
+.meta p{margin:8px 0 0;font-size:17px}
+.band{min-height:76svh;display:grid;place-items:center;padding:80px var(--pad);text-align:center}
+.band h2{font:600 clamp(48px,9vw,120px)/.88 var(--sans);letter-spacing:-.065em;text-transform:uppercase;margin:0}
+.band h2 span{display:block}
+.pal{padding:100px var(--pad);background:var(--bg)}
+.pal p{color:var(--mute);margin:16px 0 34px;font-size:18px;max-width:560px}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:16px;overflow:hidden}
+.sw div{aspect-ratio:3/4;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;font:400 14px/1.4 var(--mono)}
+.sw b{font:600 24px var(--sans);letter-spacing:-.04em;display:block}
+@media(max-width:620px){.sw{grid-template-columns:1fr 1fr}}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:100px var(--pad);background:var(--bg2)}
+.how p{font-size:18px;color:var(--mute);margin:18px 0 0;max-width:520px}
+.steps{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.steps li{font:400 14px var(--mono);padding:10px 16px;border:1px solid var(--line);border-radius:99px}
+.steps li:first-child{background:var(--ink);color:var(--bg2);border-color:var(--ink)}
+.hc{border-radius:18px;overflow:hidden;aspect-ratio:4/5;max-height:640px;justify-self:center;width:100%;max-width:520px}
+.hc svg{width:100%;height:100%;display:block}
+@media(max-width:860px){.how{grid-template-columns:1fr}}
+.gal-s{padding:90px 0 100px;background:var(--bg)}
+.gh{display:flex;justify-content:space-between;align-items:end;padding:0 var(--pad);margin-bottom:28px}
+.gb{display:flex;gap:10px}
+.gb button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);font-size:18px;transition:.3s}
+.gb button:hover{background:var(--ink);color:var(--bg)}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 18px;scroll-padding:0 var(--pad);scrollbar-width:thin}
+.gal figure{flex:0 0 clamp(250px,30vw,370px);margin:0;scroll-snap-align:start}
+.gal .gi{aspect-ratio:4/5;border-radius:14px;overflow:hidden}
+.gal .gi svg{width:100%;height:100%;display:block}
+.gal figcaption{display:flex;justify-content:space-between;font:400 14px var(--mono);color:var(--mute);margin-top:12px}
+.card{height:100%;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.card h4{font:600 30px/1 var(--sans);letter-spacing:-.05em;text-transform:uppercase;margin:0}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:400 15px var(--mono)}
+.nx{display:block;padding:110px var(--pad);background:var(--bg2);text-align:center;border-top:1px solid var(--line)}
+.nx .h-l{margin-top:16px;transition:letter-spacing .5s var(--ease)}
+.nx:hover .h-l{letter-spacing:-.04em}
+
+main{min-height:60vh}
+main>*{animation:fade .6s ease both}
+@keyframes fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="ld" aria-hidden="true"><div class="lds"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i></div><span class="ldt">Loading…</span><span class="ldn">0</span></div>
+<header id="top">
+ <div class="hd">
+  <a class="logo" href="#home">Louis Esangbedo</a>
+  <button id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+   <a href="#home" data-r="home">Home</a>
+   <a href="#about" data-r="about">About me</a>
+   <a href="#work" data-r="work">My work</a>
+   <a href="#contact" data-r="contact">Contact me</a>
+   <div class="th" role="group" aria-label="Colour theme">
+    <button data-s="light" aria-pressed="true">Light</button><span>/</span>
+    <button data-s="dark" aria-pressed="false">Dark</button><span>/</span>
+    <button data-s="oxblood" aria-pressed="false">Oxblood</button>
+   </div>
+  </nav>
+ </div>
+</header>
+<main id="app"></main>
+<footer class="deep">
+ <div class="fg">
+  <div><p>Finance analyst building AI agents and automations, in Halifax and remote.</p><a class="em" href="#contact">Get in touch →</a></div>
+  <div><h4>Pages</h4><ul><li><a href="#home">Home</a></li><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  <div><h4>Projects</h4><ul id="fpj"></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="#contact">Contact me</a></li><li><a href="#audit">Automation Audit</a></li></ul></div>
+ </div>
+ <div class="fb"><span>© 2026 Louis Esangbedo</span><span>Portfolio — Issue Nº 01 — 2026</span><button id="totop">Back to top ↑</button></div>
+ <div class="giant" id="giant" aria-hidden="true"><span id="gs" style="display:inline-block">Louis Esangbedo</span></div>
+</footer>
+<div id="pv" aria-hidden="true"></div>
+<div id="vc" aria-hidden="true" style="transform:scale(0)">View</div>
+
+<script>
+{
+/* ---------- edit me ---------- */
+const PHOTO = '';  // paste a data:image/jpeg;base64,... portrait here to replace the hero graphic
+const FORM = 'https://tally.so/r/kbEV1R';  // paste your Microsoft Forms link here; every "contact" button on the site uses it
+
+const P = [
+ {id:'northpoint',bt:'#f2efe6',name:'Northpoint Finance',type:'Agent-run company',year:'2026',
+  col:['#0f2b3d','#9fe0c4','#f2efe6','#e8664a'],cn:['Harbour','Mint','Paper','Signal'],
+  intro:'Northpoint Finance is a small finance and automation business for individuals and small businesses in Halifax and remote. I designed it to run on Claude: a team of specialist agents finds leads, drafts outreach, scopes the work, delivers it and keeps the books. A Quality Manager agent reviews every client-facing draft, and nothing goes out until I approve it.',
+  role:'Founder, agent architect, operator',stack:['14 agent roles','Pipeline sheet','Microsoft 365','GitHub Pages'],
+  band:['Agents draft.','A person decides.'],palP:'Deep harbour water, sea-glass mint and plain paper, with one warm signal colour for anything that needs a decision.',
+  howT:'The team',how:['Four agents came first: Lead Finder, Client Communications, Marketing and Delivery. They feed one pipeline sheet, so every lead has a status and an owner.','Ten more joined to run it like a real company: Quality, Legal and Compliance, Proposals and Pricing, a Chief of Staff, Tech, Client Success, a CFO, Strategy, a Knowledge Keeper and Referral Partners.'],
+  steps:['Find','Reach out','Scope','Review','Approve','Deliver']},
+ {id:'trading',bt:'#f5f5f5',name:'Paper Trading System',type:'Algorithmic research',year:'2026',
+  col:['#0d0d0d','#3ddc84','#ff5a4f','#f5f5f5'],cn:['Terminal','Long','Short','Paper'],
+  intro:'A modular Python system that scans crypto (Binance, through ccxt) and stocks (Yahoo Finance, including TSX tickers) and trades them on paper. RSI, EMA, MACD, Bollinger Bands and news sentiment combine into one weighted signal. Every position is sized from ATR to risk 1% of equity, with a stop-loss and take-profit set on entry. No real money is involved: it is built to be tested before it is trusted.',
+  role:'Design, engineering, testing',stack:['Python','pandas · numpy','ccxt','FastAPI','Chart.js','SQLite'],
+  band:['No real money.','Real discipline.'],palP:'A trading terminal at night: black, one green for long, one red for short, and white for everything you need to read.',
+  howT:'The engine',how:['Indicators are written directly in pandas and numpy, with no ta-lib dependency. The strategy layer turns five sub-scores into one composite signal per symbol, and crypto and stock scanners run on their own cadences in one process.','The backtester replays historical bars through the same indicator and strategy code, then reports total return, max drawdown, win rate, profit factor and annualized Sharpe, with an equity curve and a full trade log.'],
+  steps:['Feeds','Indicators','Signal','Size','Backtest','Dashboard']},
+ {id:'invoice',bt:'#1d1d1b',name:'Invoice Intake',type:'Finance automation',year:'2026',
+  col:['#e9e2d4','#1d1d1b','#ff6b2c','#fffdf8'],cn:['Kraft','Ledger','Flag','Sheet'],
+  intro:'My first automation portfolio piece. Invoices arrive in an inbox as PDFs and photos; the demo reads each one, pulls the vendor, invoice number, dates, subtotal, HST and total into a clean table, and flags anything that does not add up for a person to review before it is posted.',
+  role:'Process design, build',stack:['Claude','Python','Excel','Microsoft 365'],
+  band:['Read once.','Checked always.'],palP:'The colours of the back office: kraft envelopes, ledger black, white paper and one orange flag for the exceptions.',
+  howT:'The flow',how:['The slow part of payables is not paying: it is keying invoices by hand. This takes that step away and leaves the judgment where it belongs.','Each extracted field is checked against the document, totals are re-added, and exceptions go to a review list instead of the ledger.'],
+  steps:['Receive','Read','Extract','Check','Review']},
+ {id:'events',bt:'#f6f3ee',name:'Weekly Events Stories',type:'Content automation',year:'2026',
+  col:['#2443ff','#ff8a65','#f6f3ee','#0b1033'],cn:['Harbour blue','Coral','Chalk','Night'],
+  intro:'An automation for a Halifax events page on Instagram. Each week it researches what is on in the city next week, then renders a ready-to-post story set: a Monday lineup, plus one story per event with the date, venue and details.',
+  role:'Workflow design, build',stack:['Claude skill','Web research','HTML rendering'],
+  band:['Every Monday.','Ready to post.'],palP:'Loud enough to stop a thumb: electric blue, coral, chalk white and a night navy for type.',
+  howT:'The set',how:['Research runs first, so the design never waits on a missing date or venue. The lineup story carries the whole week; each event then gets a story of its own.','The same layout every week keeps the page recognisable, and takes the weekly job from an evening down to a review.'],
+  steps:['Research','Shortlist','Lineup','Render','Post']},
+ {id:'assistants',bt:'#2b1840',name:'Personal Assistant Agents',type:'Everyday agents',year:'2026',
+  col:['#cdbdf5','#2b1840','#fff3a8','#ffffff'],cn:['Lavender','Plum','Butter','White'],
+  intro:'A set of Claude agents that act as a personal assistant in daily life, alongside the staff agents that run Northpoint. Each one owns a small, repeating job, so the day starts organised instead of reactive.',
+  role:'Design, prompt engineering',stack:['Claude','Scheduled tasks','Microsoft 365','Calendar'],
+  band:['Small jobs.','Handled daily.'],palP:'Soft and calm on purpose: lavender, plum, butter yellow and white, for tools you see first thing every morning.',
+  howT:'The routine',how:['Each assistant has one job and one schedule, which keeps it easy to check and easy to trust.','Anything that would go out in my name comes back as a draft for me to approve first.'],
+  steps:['Brief','Plan','Draft','Remind','Review']}
+];
+/* ------------------------------ */
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(hover: hover) and (pointer: fine)').matches;
+const pad=n=>String(n).padStart(2,'0');
+const byId=id=>P.find(p=>p.id===id);
+let T=[];
+
+/* ---------- generated project covers ---------- */
+function rnd(seed){let s=seed;return()=>(s=(s*9301+49297)%233280)/233280}
+function cover(p,crop){
+ const vb=crop?'70 120 260 325':'0 0 400 500', c=p.col; let b='';
+ if(p.id==='northpoint'){
+  b+=`<rect width="400" height="500" fill="${c[0]}"/><circle cx="200" cy="225" r="130" fill="none" stroke="${c[1]}" stroke-opacity=".25"/><circle cx="200" cy="225" r="84" fill="none" stroke="${c[1]}" stroke-opacity=".15"/>`;
+  for(let i=0;i<14;i++){const a=i/14*Math.PI*2-Math.PI/2,x=200+130*Math.cos(a),y=225+130*Math.sin(a);b+=`<line x1="200" y1="225" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${c[1]}" stroke-opacity=".35"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${i===3?c[3]:c[2]}"/>`}
+  b+=`<circle cx="200" cy="225" r="46" fill="${c[1]}"/><text x="200" y="241" text-anchor="middle" font-size="46" font-weight="700" letter-spacing="-3" fill="${c[0]}">N.</text><text x="36" y="446" font-size="40" font-weight="700" letter-spacing="-2.5" fill="${c[2]}">NORTHPOINT</text><text x="38" y="474" font-size="14" font-family="DM Mono,monospace" fill="${c[1]}">FINANCE · HALIFAX</text>`;
+ }else if(p.id==='trading'){
+  const r=rnd(11);let v=300,pts=[],ema=300;b+=`<rect width="400" height="500" fill="${c[0]}"/>`;
+  for(let y=150;y<=430;y+=40)b+=`<line x1="30" x2="370" y1="${y}" y2="${y}" stroke="#fff" stroke-opacity=".06"/>`;
+  for(let i=0;i<22;i++){const o=v,cl=o+(r()-.56)*48,hi=Math.min(o,cl)-r()*22,lo=Math.max(o,cl)+r()*22,x=40+i*15,up=cl<o,col=up?c[1]:c[2];
+   b+=`<line x1="${x+4}" x2="${x+4}" y1="${hi.toFixed(1)}" y2="${lo.toFixed(1)}" stroke="${col}"/><rect x="${x}" y="${Math.min(o,cl).toFixed(1)}" width="8" height="${Math.max(2,Math.abs(cl-o)).toFixed(1)}" fill="${col}"/>`;
+   v=Math.max(170,Math.min(410,cl));ema=ema*.75+v*.25;pts.push(`${x+4},${ema.toFixed(1)}`)}
+  b+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${c[3]}" stroke-opacity=".65" stroke-width="2"/><text x="36" y="74" font-size="44" font-weight="700" letter-spacing="-2.5" fill="${c[3]}">PAPER</text><text x="36" y="114" font-size="44" font-weight="700" letter-spacing="-2.5" fill="${c[3]}">TRADING</text><text x="38" y="470" font-size="13" font-family="DM Mono,monospace" fill="${c[1]}">RSI · EMA · MACD · BB · NEWS</text>`;
+ }else if(p.id==='invoice'){
+  b+=`<rect width="400" height="500" fill="${c[0]}"/><g transform="rotate(-7 160 200)"><rect x="66" y="58" width="200" height="270" rx="4" fill="#000" opacity=".12" transform="translate(8 10)"/><rect x="66" y="58" width="200" height="270" rx="4" fill="${c[3]}"/><text x="86" y="98" font-size="24" font-weight="700" letter-spacing="-1.2" fill="${c[1]}">INVOICE</text>`;
+  for(let i=0;i<6;i++)b+=`<rect x="86" y="${122+i*22}" width="${[140,110,150,96,130,120][i]}" height="7" rx="3" fill="${c[1]}" opacity=".18"/><rect x="${236}" y="${122+i*22}" width="14" height="7" rx="3" fill="${c[1]}" opacity=".3"/>`;
+  b+=`<rect x="86" y="268" width="164" height="2" fill="${c[1]}"/><text x="86" y="300" font-size="15" font-weight="700" fill="${c[1]}">TOTAL</text><rect x="200" y="289" width="50" height="12" rx="3" fill="${c[1]}"/></g><line x1="0" x2="400" y1="196" y2="196" stroke="${c[2]}" stroke-width="3"/><circle cx="330" cy="196" r="7" fill="${c[2]}"/>`;
+  for(let i=0;i<4;i++)b+=`<rect x="196" y="${300+i*30}" width="170" height="22" rx="5" fill="${c[1]}"/><rect x="206" y="${308+i*30}" width="${[70,90,60,80][i]}" height="6" rx="3" fill="${c[3]}" opacity=".7"/><circle cx="352" cy="${311+i*30}" r="5" fill="${i===2?c[2]:c[3]}"/>`;
+  b+=`<text x="36" y="458" font-size="32" font-weight="700" letter-spacing="-1.8" fill="${c[1]}">INVOICE</text><text x="36" y="484" font-size="32" font-weight="700" letter-spacing="-1.8" fill="${c[1]}">INTAKE</text>`;
+ }else if(p.id==='events'){
+  b+=`<rect width="400" height="500" fill="${c[0]}"/>`;
+  [[-12,130,c[1]],[12,270,c[2]],[0,200,c[2]]].forEach(([rot,cx,f],k)=>{b+=`<g transform="rotate(${rot} ${cx} 220)"><rect x="${cx-62}" y="110" width="124" height="220" rx="12" fill="${f}"/>`;
+   if(k===2){b+=`<text x="${cx-48}" y="160" font-size="30" font-weight="800" letter-spacing="-1.6" fill="${c[3]}">THIS</text><text x="${cx-48}" y="190" font-size="30" font-weight="800" letter-spacing="-1.6" fill="${c[3]}">WEEK</text>`;for(let i=0;i<5;i++)b+=`<rect x="${cx-48}" y="${212+i*21}" width="22" height="12" rx="3" fill="${c[1]}"/><rect x="${cx-20}" y="${215+i*21}" width="${[60,48,64,40,54][i]}" height="6" rx="3" fill="${c[3]}" opacity=".5"/>`}
+   b+='</g>'});
+  b+=`<text x="34" y="436" font-size="56" font-weight="800" letter-spacing="-3.5" fill="${c[2]}">HALIFAX</text><text x="38" y="470" font-size="13" font-family="DM Mono,monospace" fill="${c[2]}" opacity=".8">MON → SUN · STORY SET</text>`;
+ }else{
+  b+=`<rect width="400" height="500" fill="${c[0]}"/><circle cx="292" cy="128" r="74" fill="${c[2]}"/><text x="292" y="140" text-anchor="middle" font-size="34" font-weight="700" letter-spacing="-1.5" fill="${c[1]}">7:00</text>`;
+  [[36,226,226,'Morning brief ready',1],[110,290,250,'3 meetings · 1 draft',0],[36,354,196,'Reminder set',1]].forEach(([x,y,w,t,d])=>{b+=`<rect x="${x}" y="${y}" width="${w}" height="48" rx="24" fill="${d?c[1]:c[3]}"/><text x="${x+22}" y="${y+30}" font-size="17" font-weight="600" letter-spacing="-.5" fill="${d?c[3]:c[1]}">${t}</text>`});
+  b+=`<text x="34" y="462" font-size="40" font-weight="700" letter-spacing="-2.4" fill="${c[1]}">ASSISTANTS</text>`;
+ }
+ return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${p.name}">${b}</svg>`;
+}
+function portrait(){
+ if(PHOTO)return `<img src="${PHOTO}" alt="Portrait of Louis Esangbedo">`;
+ let g='';for(let y=40;y<900;y+=38)g+=`<line x1="0" x2="600" y1="${y}" y2="${y}" stroke="#fff" stroke-opacity=".05"/>`;
+ const r=rnd(5);let v=720,pts=[];for(let x=0;x<=600;x+=24){v-=r()*38-8;pts.push(`${x},${v.toFixed(1)}`)}
+ return `<svg viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rising line over a ledger grid"><rect width="600" height="900" fill="#232323"/>${g}<line x1="70" x2="70" y1="0" y2="900" stroke="#e8664a" stroke-opacity=".5"/><text x="-30" y="860" font-size="560" font-weight="700" letter-spacing="-50" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2">LE</text><polyline points="${pts.join(' ')}" fill="none" stroke="#9fe0c4" stroke-width="5" stroke-linejoin="round"/><circle cx="600" cy="${v.toFixed(1)}" r="14" fill="#9fe0c4"/><text x="96" y="70" font-size="20" font-family="DM Mono,monospace" fill="#fff" fill-opacity=".55">HALIFAX, NS — 44.6°N</text></svg>`;
+}
+
+/* ---------- shared blocks ---------- */
+function formBtn(t){return FORM?`<a class="btn" href="${FORM}" target="_blank" rel="noopener">${t}</a>`:`<span class="btn o" aria-disabled="true">Contact form coming soon</span>`}
+function roll(t){let k=0;return t.split(' ').map(w=>'<span class="w">'+[...w].map(c=>`<span class="ch" style="--i:${k++}"><span>${c}</span><span>${c}</span></span>`).join('')+'</span>').join(' ')}
+function cta(h,audit=true){return `<section class="deep cta"><h2 class="h-l rv">${h}</h2><div class="btns rv"><a class="btn" href="#contact">Contact me</a></div>${audit?`<div class="sm rv"><span>Not sure what to automate?</span><a href="#audit">Book a free Automation Audit →</a></div>`:''}</section>`}
+
+/* ---------- views ---------- */
+const V={
+ home:()=>`
+ <section class="hero"><div class="pt">${portrait()}</div><div class="hn"><h1 data-type="Louis|Esangbedo"></h1><p class="rv">Finance & AI automation</p></div></section>
+ <section class="stm grad"><h2 class="rv"><span>Reconciliations,</span><span>Automations,</span><span>Agents,</span><span>Dashboards.</span></h2><div class="btns rv"><a class="btn" href="#about">About me</a><a class="btn" href="#work">My work</a></div></section>
+ <section class="feat"><div class="fl"><div class="rv"><h2 class="h-l">Featured<br>work</h2><p>Every project starts with one slow, repeating task. Then I build a system around it, and keep a person on every decision that matters.</p><a class="btn" href="#work">All work</a></div></div>
+ <div class="frs">${P.map((p,i)=>`<div class="fr rv"><span class="fn">${pad(i+1)}</span><a class="fc" href="#${p.id}"><span class="ft">${cover(p)}</span><span class="fx"><b>${p.name}</b><i>${p.type} · ${p.year}</i></span><span class="fa" aria-hidden="true">→</span></a></div>`).join('')}</div></section>
+ ${cta('Have a process to automate?',false)}`,
+
+ work:()=>`
+ <section class="work grad"><h1 class="h-xl tc" data-type="My work"></h1>
+ <ul class="wl">${P.map((p,i)=>`<li class="rv"><a href="#${p.id}" data-p="${p.id}"><span class="wt" aria-hidden="true">${roll(p.name)}</span><span class="sr">${p.name}</span><span class="wm">${pad(i+1)} — ${p.type} · ${p.year}</span></a></li>`).join('')}</ul></section>
+ ${cta('Have a process to automate?')}`,
+
+ about:()=>{const col=(ids,dn)=>{const items=ids.map((id,k)=>{const p=byId(id);return `<a href="#${p.id}" style="--ar:${k%2?'4/5':'3/4'}" tabindex="-1">${cover(p)}</a>`}).join('');return `<div class="mqc${dn?' dn':''}" aria-hidden="true"><div class="tr">${items}${items}</div></div>`};
+ return `
+ <section class="ab"><div class="abt"><span class="lbl">About me</span><p class="lead rv">I'm Louis Esangbedo, a senior finance analyst in Halifax who builds AI agents and automations for finance work.</p><p class="lead rv">Seven years in Canadian banking taught me where the hours go: keying, chasing, reconciling and re-checking. I lead a team of four analysts, review their work and reconciliations, and I build tools that take the repeatable part away. BBA in Accounting, Cape Breton University. CFA Level I candidate.</p><div class="btns rv"><a class="btn" href="#work">My work</a><a class="btn o" href="#contact">Contact me</a></div></div>
+ <div class="mq">${col(['northpoint','events','invoice','assistants'],0)}${col(['trading','assistants','northpoint','events','invoice'],1)}</div></section>
+ <section class="wid"><div class="fan" id="fan">${P.map((p,i)=>`<div class="fcd" style="--x:${(i-2)*72}px;--y:${Math.abs(i-2)*12}px;--r:${(i-2)*7}deg;z-index:${i===2?5:5-Math.abs(i-2)}">${cover(p)}</div>`).join('')}</div>
+ <div><h2 class="h-l rv">What I do</h2><ul class="svc">${[['Finance automation','Invoice intake, reminders, and the spreadsheets that should update themselves.'],['AI agents','Claude agents that research, draft and route work, with a person approving what goes out.'],['Books & reconciliations','Clean books and balanced accounts, reviewed the way a bank team lead reviews them.'],['Dashboards & tools','Python, FastAPI and Chart.js dashboards that show the numbers that matter.']].map((s,i)=>`<li class="rv"><span class="n">${pad(i+1)}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('')}</ul></div></section>
+ <section class="prc"><h2 class="h-l rv">How we work together</h2><div class="pcs" id="pcs">${[['Talk','A short free call about the work that eats your week, and what good would look like.'],['Map','I map the process, then agree the scope and timeline with you before anything is built.'],['Build','I build it, test it on your real data, and hand it over with notes your team can follow.']].map((s,i)=>`${i?'<div class="ar" aria-hidden="true">⟶</div>':''}<div class="pc${i?'':' on'}"><span class="lbl">${pad(i+1)}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div></section>
+ <section class="tls"><span class="lbl">Tools</span><h2 class="h-m" id="cyc" aria-label="I work in Python, Claude, Excel, FastAPI, pandas, SQLite, GitHub and Microsoft 365">I work in <span class="cy"></span><span class="caret"></span></h2>
+ <div class="stage" id="stage">${['Python','Claude','Excel','FastAPI','pandas','SQLite','GitHub','Microsoft 365'].map((t,i)=>`<span class="pill ${'abc'[i%3]}">${t}</span>`).join('')}</div></section>
+ ${cta("Let's automate your week.")}`},
+
+ contact:()=>`
+ <section class="ct"><h1 data-type="Let's work together."></h1><p class="rv">Have a process that eats your week? Tell me about it through the contact form below.</p>
+ <div class="rv">${formBtn('Send me a message ↗')}</div></section>
+ <section class="cs" id="consult" aria-labelledby="cst"><span class="lbl">Automation Audit</span>
+ <div class="csg"><h2 id="cst" class="rv">Not sure what to automate?</h2><p class="rv">Book 30 minutes with me before you commit to anything. I look at how the work gets done today, tell you honestly what is worth automating and what isn't, and map out what to do next. You leave with clarity, not a sales pitch.</p></div>
+ <div class="px rv"><div><span class="big">Free</span><span class="dur">30 minutes<br>one to one</span></div>${formBtn('Book your audit ↗')}</div>
+ <p class="note rv">To book, send the contact form with a line about your business and two times that suit you.</p>
+ <p class="lbl" style="margin-top:80px">What we cover</p>
+ <ul class="cov">${[['Audit','An honest look at where your hours go: invoices, reconciliations, reporting and follow-ups.'],['Priorities','Which tasks are worth automating first, which are not, and why.'],['Approach','What the automation would look like, the tools involved, and where a person stays in control.'],['Next steps','A clear scope you can take anywhere, with no obligation to work with me.']].map((s,i)=>`<li class="rv"><span class="lbl">${pad(i+1)}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ul>
+ <div class="wh"><div class="rv"><h3>Who it's for</h3><p>Small business owners, bookkeepers and finance teams who know something takes too long but are not sure what can be done about it.</p><p>Already know what you need? Skip the audit and <a href="#contact" data-top>send me a message</a> to start a project.</p></div>
+ <div class="hw rv"><h3>How it works</h3><ol>${[['Message','Send the contact form with a line about your business.'],['Schedule','We agree a time that suits you, online or in person in Halifax.'],['Share','Send a short description of the process and a sample file, with anything sensitive removed.'],['Meet','30 minutes, one to one, focused entirely on your work.']].map((s,i)=>`<li><span class="lbl">${pad(i+1)}</span><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol></div></div></section>`,
+
+ project:(p)=>{const i=P.indexOf(p),n=P[(i+1)%P.length],c=p.col;
+ return `
+ <section class="pj"><a class="back" href="#work">← All work</a><div class="pno lbl"><span>Project</span><span>${pad(i+1)}</span></div><h1 data-type="${p.name}"></h1>
+ <p class="intro rv">${p.intro}</p>
+ <div class="meta rv"><div><span class="lbl">My role</span><p>${p.role}</p></div><div><span class="lbl">Type · Year</span><p>${p.type} · ${p.year}</p></div><div><span class="lbl">Stack</span><p>${p.stack.join(', ')}</p></div></div></section>
+ <section class="band" style="background:${c[0]};color:${p.bt}"><h2 class="rv"><span>${p.band[0]}</span><span>${p.band[1]}</span></h2></section>
+ <section class="pal"><h2 class="h-m rv">Palette</h2><p class="rv">${p.palP}</p><div class="sw rv">${c.map((h,k)=>`<div style="background:${h};color:${['#fffdf8','#f6f3ee','#fff3a8','#ffffff','#f5f5f5','#f2efe6','#e9e2d4','#cdbdf5','#9fe0c4','#3ddc84','#ff8a65'].includes(h)?'#1a1a1a':'#fff'}"><b>${p.cn[k]}</b>${h.toUpperCase()}</div>`).join('')}</div></section>
+ <section class="how"><div><h2 class="h-m rv">${p.howT}</h2>${p.how.map(t=>`<p class="rv">${t}</p>`).join('')}<ol class="steps rv">${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div><div class="hc rv">${cover(p)}</div></section>
+ <section class="gal-s" aria-label="Gallery"><div class="gh"><h2 class="h-m">Gallery</h2><div class="gb"><button data-g="-1" aria-label="Scroll gallery left">←</button><button data-g="1" aria-label="Scroll gallery right">→</button></div></div>
+ <div class="gal" id="gal" tabindex="0">
+  <figure><div class="gi">${cover(p)}</div><figcaption><span>Cover</span><span>01</span></figcaption></figure>
+  <figure><div class="gi">${cover(p,1)}</div><figcaption><span>Detail</span><span>02</span></figcaption></figure>
+  <figure><div class="gi"><div class="card" style="background:${c[1]};color:${c[0]}"><h4>How it runs</h4><ul>${p.steps.map((s,k)=>`<li>${pad(k+1)} — ${s}</li>`).join('')}</ul></div></div><figcaption><span>System</span><span>03</span></figcaption></figure>
+  <figure><div class="gi"><div class="card" style="background:${c[0]};color:${p.bt}"><h4>Built with</h4><ul>${p.stack.map(s=>`<li>${s}</li>`).join('')}</ul></div></div><figcaption><span>Stack</span><span>04</span></figcaption></figure>
+ </div></section>
+ <a class="nx" href="#${n.id}"><span class="lbl">Next project</span><div class="h-l">${n.name} →</div></a>
+ ${cta('Have a process to automate?')}`}
+};
+
+/* ---------- behaviours ---------- */
+function typeIn(el){const t=el.dataset.type;el.setAttribute('aria-label',t.replace('|',' '));el.innerHTML='<span aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>';const s=el.firstChild;
+ const put=n=>{s.innerHTML=t.slice(0,n).replace('|','<br>')};if(RM){put(t.length);return}let i=0;const go=()=>{put(++i);if(i<t.length)T.push(setTimeout(go,t.length>16?45:70))};T.push(setTimeout(go,300))}
+let io;
+function observe(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='stage')layoutPills()}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+ $$('.rv,#fan,#stage').forEach((el,k)=>{el.style.transitionDelay=el.classList.contains('rv')?`${(k%4)*70}ms`:'';io.observe(el)})}
+function layoutPills(){const st=$('#stage');if(!st)return;const W=st.clientWidth,ps=$$('.pill',st),r=rnd(3);let x=10+r()*40,row=0;
+ ps.forEach((el,i)=>{const w=el.offsetWidth;if(x+w>W-8){row++;x=10+r()*60}el.style.left=x+'px';el.style.bottom=row*52+'px';el.style.setProperty('--r',(r()*14-7).toFixed(1)+'deg');el.style.setProperty('--d',(i*.13)+'s');x+=w+8+r()*30});
+ st.style.height=Math.max(220,(row+1)*52+150)+'px'}
+function cycle(){const el=$('#cyc .cy');if(!el)return;const words=['Python','Claude','Excel','FastAPI','pandas','SQLite','GitHub','Microsoft 365'];let w=0,i=0,del=false;
+ const tick=()=>{const t=words[w];if(!del){el.textContent=t.slice(0,++i);if(i===t.length){del=true;T.push(setTimeout(tick,1500));return}}else{el.textContent=t.slice(0,--i);if(i===0){del=false;w=(w+1)%words.length}}T.push(setTimeout(tick,del?40:85))};
+ if(RM)el.textContent=words.join(', ');else tick()}
+function proc(){const cs=$$('#pcs .pc');if(!cs.length||RM)return;let k=0;T.push(setInterval(()=>{cs[k].classList.remove('on');k=(k+1)%cs.length;cs[k].classList.add('on')},1900))}
+function gallery(){const g=$('#gal');if(!g)return;const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.offsetWidth+16),behavior:RM?'auto':'smooth'})};
+ $$('[data-g]').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.g)));g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}})}
+
+/* cursor preview on the work list */
+const pv=$('#pv'),vc=$('#vc');let mx=-300,my=-300,px=-300,py=-300,hov=false,raf=0;
+function loop(){px+=(mx-px)*.15;py+=(my-py)*.15;pv.style.transform=`translate(${px+40}px,${py-140}px) rotate(${Math.max(-8,Math.min(8,(mx-px)*.08)).toFixed(2)}deg)`;vc.style.transform=`translate(${mx-40}px,${my-40}px) scale(${hov?1:0})`;raf=requestAnimationFrame(loop)}
+if(FINE){addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});loop()}else vc.remove();
+function workHover(){if(!FINE)return;$$('.wl a').forEach(a=>{a.addEventListener('mouseenter',()=>{pv.innerHTML=cover(byId(a.dataset.p));pv.classList.add('show');hov=true});a.addEventListener('mouseleave',()=>{pv.classList.remove('show');hov=false})})}
+
+/* router */
+const app=$('#app'),TITLES={home:'Louis Esangbedo — Finance & AI Automation',about:'About — Louis Esangbedo',work:'Work — Louis Esangbedo',contact:'Contact — Louis Esangbedo'};
+function render(){T.forEach(clearTimeout);T=[];pv.classList.remove('show');hov=false;
+ let r=location.hash.slice(1)||'home';const audit=r==='audit';if(audit)r='contact';const p=byId(r);if(!p&&!V[r]||r==='project')r='home';
+ app.innerHTML=p?V.project(p):V[r]();document.title=p?`${p.name} — Louis Esangbedo`:TITLES[r];
+ $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(p?'work':r)));
+ $$('[data-type]',app).forEach(typeIn);$$('[data-top]',app).forEach(l=>l.addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'})));observe();cycle();proc();gallery();workHover();
+ $('#nav').classList.remove('open');$('#mb').textContent='Menu';$('#mb').setAttribute('aria-expanded','false');
+ if(audit)setTimeout(()=>$('#consult').scrollIntoView({behavior:'auto'}),40);else scrollTo(0,0)}
+addEventListener('hashchange',render);
+
+/* theme */
+const metaTC=$('meta[name=theme-color]');
+function skin(s){document.documentElement.dataset.skin=s;$$('.th button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));metaTC.content={light:'#ffffff',dark:'#171717',oxblood:'#561d21'}[s];try{localStorage.setItem('le-skin',s)}catch(e){}}
+$$('.th button').forEach(b=>b.addEventListener('click',()=>skin(b.dataset.s)));
+let saved=null;try{saved=localStorage.getItem('le-skin')}catch(e){}
+skin(saved||(document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'));
+
+/* chrome */
+$('#mb').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#mb').textContent=o?'Close':'Menu';$('#mb').setAttribute('aria-expanded',o)});
+$('#totop').addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
+$('#fpj').innerHTML=P.map(p=>`<li><a href="#${p.id}">${p.name}</a></li>`).join('');
+const giant=$('#giant'),gs=$('#gs');function fit(){giant.style.fontSize='100px';const cs=getComputedStyle(giant),w=giant.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);giant.style.fontSize=(100*w/gs.offsetWidth*.99).toFixed(1)+'px'}
+const ro=new ResizeObserver(()=>{fit();layoutPills()});ro.observe(document.body);
+document.fonts&&document.fonts.ready.then(fit);
+
+/* preloader */
+const ld=$('#ld');let seen=false;try{seen=sessionStorage.getItem('le-seen')}catch(e){}
+render();
+if(seen||RM){ld.remove()}else{try{sessionStorage.setItem('le-seen','1')}catch(e){}
+ const n=$('.ldn',ld),t0=performance.now(),D=1300;const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);n.textContent=Math.round(e*100);if(k<1)requestAnimationFrame(step);else{ld.classList.add('done');setTimeout(()=>ld.remove(),1500)}};requestAnimationFrame(step)}
+}
+</script>
+</body>
+</html>
