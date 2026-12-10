@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>Louis Esangbedo — Finance & AI Automation</title>
+<meta name="description" content="Louis Esangbedo, a Halifax finance analyst who builds AI agents, finance automations and websites. See the work and get in touch.">
+<link rel="canonical" href="https://louis.northpointfinance.ca/">
+<meta property="og:title" content="Louis Esangbedo — Finance & AI Automation">
+<meta property="og:description" content="AI agents, finance automations and hand-built websites, from Halifax, Nova Scotia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://louis.northpointfinance.ca/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23232323'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Helvetica,Arial' font-weight='700' font-size='28' letter-spacing='-2' fill='%239fe0c4'%3ELE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -270,6 +277,67 @@ html[data-skin=dark] .pc.on{color:#111}
 .nx .h-l{margin-top:16px;transition:letter-spacing .5s var(--ease)}
 .nx:hover .h-l{letter-spacing:-.04em}
 
+/* status badge */
+.bdg{display:inline-flex;align-items:center;gap:7px;font:400 13px var(--mono);padding:5px 11px;border:1px solid var(--line);border-radius:99px;white-space:nowrap;vertical-align:middle}
+.bdg::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mute)}
+.bdg[data-s="Live"]::before{background:#3ddc84}
+.bdg[data-s="In progress"]::before{background:#f2b84b;animation:pulse 1.6s ease-in-out infinite}
+.bdg[data-s="Pre-launch"]::before{background:#e8664a}
+@keyframes pulse{50%{opacity:.35}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg2)}
+.stats>div{padding:44px var(--pad) 40px;border-right:1px solid var(--line)}
+.stats>div:last-child{border-right:0}
+.stats b{display:block;font:200 clamp(56px,7vw,92px)/.9 var(--sans);letter-spacing:-.07em}
+.stats span{display:block;font:400 14px var(--mono);color:var(--mute);margin-top:12px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats>div:nth-child(2){border-right:0}.stats>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* now building log */
+.log{padding:100px var(--pad) 110px;background:var(--bg)}
+.log .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.lg{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid var(--line)}
+.lg details{border-bottom:1px solid var(--line)}
+.lg summary{list-style:none;display:grid;grid-template-columns:120px 1fr auto 40px;gap:18px;align-items:center;padding:22px 0;cursor:pointer}
+.lg summary::-webkit-details-marker{display:none}
+.lg summary b{font:600 clamp(20px,2.4vw,30px)/1 var(--sans);letter-spacing:-.045em;text-transform:uppercase;transition:transform .4s var(--ease)}
+.lg summary:hover b{transform:translateX(6px)}
+.lg .pm{width:36px;height:36px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:transform .4s var(--ease),background .3s,color .3s}
+.lg details[open] .pm{transform:rotate(45deg);background:var(--ink);color:var(--bg)}
+.lg .bd{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:0 0 26px}
+.lg .bd p{margin:0;color:var(--mute);font-size:17px;max-width:640px}
+.lg .bd a{display:inline-block;margin-top:12px;font:400 14px var(--mono);border-bottom:1px solid currentColor;color:var(--ink)}
+@media(max-width:640px){.lg summary{grid-template-columns:1fr 40px;gap:6px 12px}.lg summary .lbl{grid-column:1/-1}.lg summary .bdg{grid-row:3;justify-self:start}.lg .bd{grid-template-columns:1fr}.lg .bd>span{display:none}}
+
+/* work filters */
+.flt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:40px}
+.flt button{font:400 14px var(--mono);height:42px;padding:0 18px;border:1px solid var(--line);border-radius:99px;transition:background .3s,color .3s,border-color .3s}
+.flt button sup{font-size:11px;opacity:.6;margin-left:3px}
+.flt button:hover{border-color:var(--ink)}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg2);border-color:var(--ink)}
+.wl li{transition:opacity .4s,transform .5s var(--ease),max-height .5s var(--ease);max-height:200px}
+.wl li.hide{opacity:0;transform:scale(.96);max-height:0;overflow:hidden;pointer-events:none;margin:calc(clamp(18px,2.4vw,30px)*-.5) 0}
+.wl .bdg{margin-left:8px}
+.fcount{font:400 14px var(--mono);color:var(--mute);text-align:center;margin-top:18px}
+
+/* time-back calculator */
+.calc{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:80px}
+.cin,.cout{background:var(--card);border-radius:18px;padding:30px 30px 34px}
+.cin{display:grid;gap:24px}
+.cin label{display:grid;gap:10px}
+.cin .row{display:flex;justify-content:space-between;gap:12px;font:400 14px var(--mono);color:var(--mute)}
+.cin output{color:var(--ink);font-weight:500}
+.cin input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(to right,var(--ink) var(--v,50%),var(--line) var(--v,50%));outline-offset:6px}
+.cin input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ink);border:4px solid var(--card);box-shadow:0 0 0 1px var(--ink);cursor:grab}
+.cin input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:4px solid var(--card);box-shadow:0 0 0 1px var(--ink);cursor:grab}
+.cout{background:var(--deep);color:var(--on);display:flex;flex-direction:column}
+.cout .lbl{color:inherit;opacity:.7}
+.cout .big{font:200 clamp(72px,10vw,128px)/.85 var(--sans);letter-spacing:-.07em;margin:auto 0 6px}
+.cout .u{font:400 15px var(--mono);opacity:.8}
+.cout .yr{display:flex;gap:28px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font:400 14px var(--mono)}
+.cout .yr b{display:block;font:500 30px var(--sans);letter-spacing:-.04em;margin-bottom:2px}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+
 main{min-height:60vh}
 main>*{animation:fade .6s ease both}
 @keyframes fade{from{opacity:0}}
@@ -298,12 +366,12 @@ main>*{animation:fade .6s ease both}
 <main id="app"></main>
 <footer class="deep">
  <div class="fg">
-  <div><p>Finance analyst building AI agents and automations, in Halifax and remote.</p><a class="em" href="#contact">Get in touch →</a></div>
+  <div><p>Finance analyst building AI agents, automations and websites, in Halifax and remote.</p><a class="em" href="#contact">Get in touch →</a></div>
   <div><h4>Pages</h4><ul><li><a href="#home">Home</a></li><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
   <div><h4>Projects</h4><ul id="fpj"></ul></div>
   <div><h4>Contact</h4><ul><li><a href="#contact">Contact me</a></li><li><a href="#audit">Automation Audit</a></li></ul></div>
  </div>
- <div class="fb"><span>© 2026 Louis Esangbedo</span><span>Portfolio — Issue Nº 01 — 2026</span><button id="totop">Back to top ↑</button></div>
+ <div class="fb"><span>© 2026 Louis Esangbedo</span><span>Portfolio — Issue Nº 02 — December 2026</span><button id="totop">Back to top ↑</button></div>
  <div class="giant" id="giant" aria-hidden="true"><span id="gs" style="display:inline-block">Louis Esangbedo</span></div>
 </footer>
 <div id="pv" aria-hidden="true"></div>
@@ -316,42 +384,78 @@ const PHOTO = '';  // paste a data:image/jpeg;base64,... portrait here to replac
 const FORM = 'https://tally.so/r/kbEV1R';  // paste your Microsoft Forms link here; every "contact" button on the site uses it
 
 const P = [
- {id:'northpoint',bt:'#f2efe6',name:'Northpoint Finance',type:'Agent-run company',year:'2026',
+ {id:'northpoint',cat:'agents',st:'In progress',bt:'#f2efe6',name:'Northpoint Finance',type:'Agent-run company',year:'2026',
   col:['#0f2b3d','#9fe0c4','#f2efe6','#e8664a'],cn:['Harbour','Mint','Paper','Signal'],
   intro:'Northpoint Finance is a small finance and automation business for individuals and small businesses in Halifax and remote. I designed it to run on Claude: a team of specialist agents finds leads, drafts outreach, scopes the work, delivers it and keeps the books. A Quality Manager agent reviews every client-facing draft, and nothing goes out until I approve it.',
   role:'Founder, agent architect, operator',stack:['14 agent roles','Pipeline sheet','Microsoft 365','GitHub Pages'],
   band:['Agents draft.','A person decides.'],palP:'Deep harbour water, sea-glass mint and plain paper, with one warm signal colour for anything that needs a decision.',
   howT:'The team',how:['Four agents came first: Lead Finder, Client Communications, Marketing and Delivery. They feed one pipeline sheet, so every lead has a status and an owner.','Ten more joined to run it like a real company: Quality, Legal and Compliance, Proposals and Pricing, a Chief of Staff, Tech, Client Success, a CFO, Strategy, a Knowledge Keeper and Referral Partners.'],
   steps:['Find','Reach out','Scope','Review','Approve','Deliver']},
- {id:'trading',bt:'#f5f5f5',name:'Paper Trading System',type:'Algorithmic research',year:'2026',
+ {id:'website',cat:'websites',st:'Pre-launch',bt:'#f4f1ea',name:'Northpoint Website',type:'Website build',year:'2026',
+  col:['#14324a','#f4f1ea','#9fe0c4','#d9a441'],cn:['Navy','Linen','Mint','Brass'],
+  intro:'The public website for Northpoint Finance. It explains bookkeeping, automation and personal budgeting help in plain English, shows no prices, and points every visitor to a free call. It is hand-built in plain HTML and CSS with no JavaScript, no cookies and no analytics, so it loads fast and tracks nobody. It is finished and in final review before launch.',
+  role:'Design, copy, build, hosting',stack:['HTML','CSS','Self-hosted fonts','GitHub Pages','GoDaddy DNS'],
+  band:['No prices.','Just a free call.'],palP:'A navy you can trust with your books, warm linen paper, a mint accent shared with the agent company, and brass for the one button that matters.',
+  howT:'The build',how:['One page carries services, how it works, about, FAQ and booking, with separate privacy, terms and not-found pages. Fonts are self-hosted, so no visitor data goes to a font service.','Launch is staged on purpose: search engines are kept out until it is ready, the policy pages are drafted for a lawyer to review, and a written go-live checklist covers the domain and DNS steps in order.'],
+  steps:['Brief','Copy','Design','Build','Review','Launch']},
+ {id:'trading',cat:'tools',st:'In progress',bt:'#f5f5f5',name:'Paper Trading System',type:'Algorithmic research',year:'2026',
   col:['#0d0d0d','#3ddc84','#ff5a4f','#f5f5f5'],cn:['Terminal','Long','Short','Paper'],
   intro:'A modular Python system that scans crypto (Binance, through ccxt) and stocks (Yahoo Finance, including TSX tickers) and trades them on paper. RSI, EMA, MACD, Bollinger Bands and news sentiment combine into one weighted signal. Every position is sized from ATR to risk 1% of equity, with a stop-loss and take-profit set on entry. No real money is involved: it is built to be tested before it is trusted.',
   role:'Design, engineering, testing',stack:['Python','pandas · numpy','ccxt','FastAPI','Chart.js','SQLite'],
   band:['No real money.','Real discipline.'],palP:'A trading terminal at night: black, one green for long, one red for short, and white for everything you need to read.',
   howT:'The engine',how:['Indicators are written directly in pandas and numpy, with no ta-lib dependency. The strategy layer turns five sub-scores into one composite signal per symbol, and crypto and stock scanners run on their own cadences in one process.','The backtester replays historical bars through the same indicator and strategy code, then reports total return, max drawdown, win rate, profit factor and annualized Sharpe, with an equity curve and a full trade log.'],
   steps:['Feeds','Indicators','Signal','Size','Backtest','Dashboard']},
- {id:'invoice',bt:'#1d1d1b',name:'Invoice Intake',type:'Finance automation',year:'2026',
+ {id:'invoice',cat:'automation',st:'Demo',bt:'#1d1d1b',name:'Invoice Intake',type:'Finance automation',year:'2026',
   col:['#e9e2d4','#1d1d1b','#ff6b2c','#fffdf8'],cn:['Kraft','Ledger','Flag','Sheet'],
   intro:'My first automation portfolio piece. Invoices arrive in an inbox as PDFs and photos; the demo reads each one, pulls the vendor, invoice number, dates, subtotal, HST and total into a clean table, and flags anything that does not add up for a person to review before it is posted.',
   role:'Process design, build',stack:['Claude','Python','Excel','Microsoft 365'],
   band:['Read once.','Checked always.'],palP:'The colours of the back office: kraft envelopes, ledger black, white paper and one orange flag for the exceptions.',
   howT:'The flow',how:['The slow part of payables is not paying: it is keying invoices by hand. This takes that step away and leaves the judgment where it belongs.','Each extracted field is checked against the document, totals are re-added, and exceptions go to a review list instead of the ledger.'],
   steps:['Receive','Read','Extract','Check','Review']},
- {id:'events',bt:'#f6f3ee',name:'Weekly Events Stories',type:'Content automation',year:'2026',
+ {id:'budget',cat:'tools',st:'In progress',bt:'#fbf7ef',name:'Budget Templates',type:'Spreadsheet product',year:'2026',
+  col:['#1f5f4a','#fbf7ef','#f2b84b','#e2574c'],cn:['Ledger green','Cream','Gold','Debt red'],
+  intro:'A line of budgeting templates to sell, each in an Excel version and a Google Sheets version. The first pair is a paycheque budget, which gives every dollar of each pay a job before it lands, and a debt payoff planner, which shows how each extra payment shortens the road to zero.',
+  role:'Product design, formulas, build',stack:['Excel','Google Sheets','Formulas','Charts'],
+  band:['Every dollar','gets a job.'],palP:'Ledger green and cream for calm, gold for money set aside, and one red that shrinks as the debt does.',
+  howT:'The templates',how:['Each template is built twice, once in Excel and once in Google Sheets, so it works on whatever the buyer already uses.','They are made to be filled in, not figured out: you enter your pay and your debts, and the formulas build the plan.'],
+  steps:['Pay','Plan','Track','Pay down','Review']},
+ {id:'events',cat:'automation',st:'Live',bt:'#f6f3ee',name:'Weekly Events Stories',type:'Content automation',year:'2026',
   col:['#2443ff','#ff8a65','#f6f3ee','#0b1033'],cn:['Harbour blue','Coral','Chalk','Night'],
   intro:'An automation for a Halifax events page on Instagram. Each week it researches what is on in the city next week, then renders a ready-to-post story set: a Monday lineup, plus one story per event with the date, venue and details.',
   role:'Workflow design, build',stack:['Claude skill','Web research','HTML rendering'],
   band:['Every Monday.','Ready to post.'],palP:'Loud enough to stop a thumb: electric blue, coral, chalk white and a night navy for type.',
   howT:'The set',how:['Research runs first, so the design never waits on a missing date or venue. The lineup story carries the whole week; each event then gets a story of its own.','The same layout every week keeps the page recognisable, and takes the weekly job from an evening down to a review.'],
   steps:['Research','Shortlist','Lineup','Render','Post']},
- {id:'assistants',bt:'#2b1840',name:'Personal Assistant Agents',type:'Everyday agents',year:'2026',
+ {id:'assistants',cat:'agents',st:'Live',bt:'#2b1840',name:'Personal Assistant Agents',type:'Everyday agents',year:'2026',
   col:['#cdbdf5','#2b1840','#fff3a8','#ffffff'],cn:['Lavender','Plum','Butter','White'],
   intro:'A set of Claude agents that act as a personal assistant in daily life, alongside the staff agents that run Northpoint. Each one owns a small, repeating job, so the day starts organised instead of reactive.',
   role:'Design, prompt engineering',stack:['Claude','Scheduled tasks','Microsoft 365','Calendar'],
   band:['Small jobs.','Handled daily.'],palP:'Soft and calm on purpose: lavender, plum, butter yellow and white, for tools you see first thing every morning.',
   howT:'The routine',how:['Each assistant has one job and one schedule, which keeps it easy to check and easy to trust.','Anything that would go out in my name comes back as a draft for me to approve first.'],
-  steps:['Brief','Plan','Draft','Remind','Review']}
+  steps:['Brief','Plan','Draft','Remind','Review']},
+ {id:'portfolio',cat:'websites',st:'Live',bt:'#f3f3f3',name:'This Portfolio',type:'Website build',year:'2026',
+  col:['#232323','#9fe0c4','#4a161a','#f3f3f3'],cn:['Charcoal','Mint','Oxblood','Paper'],
+  intro:'The site you are on. It is one HTML file with a small router, so every page opens instantly without a framework. Every project cover is drawn in code instead of photographed, there are three colour themes, and contact runs through a form so no email address sits on the page.',
+  role:'Design, build, hosting',stack:['HTML','CSS','JavaScript','SVG','Tally','GitHub Pages'],
+  band:['One file.','Every page.'],palP:'All three themes in one palette: charcoal and paper for Light, mint for the accent, and oxblood for the third skin.',
+  howT:'The build',how:['Pages are rendered from one list of projects, so adding a project is a single entry: its cover, page, gallery, filter and footer link appear on their own.','Motion follows your reduced-motion setting, the menu works from the keyboard, and the theme you pick is remembered on your device.'],
+  steps:['Layout','Covers','Router','Themes','Motion','Ship']}
 ];
+
+/* filter groups on the Work page */
+const CATS=[['all','All'],['agents','Agents'],['automation','Automation'],['websites','Websites'],['tools','Tools & research']];
+
+/* "Now building" log on the home page, newest first. Add a line here whenever something ships. */
+const LOG=[
+ {d:'Dec 2026',t:'Portfolio, issue two',st:'Live',p:'portfolio',x:'Three new projects, a Websites section, work filters, this log, and a calculator that estimates how much time automation could give back.'},
+ {d:'Dec 2026',t:'Budget templates',st:'In progress',p:'budget',x:'Started a line of budgeting templates in Excel and Google Sheets, beginning with a paycheque budget and a debt payoff planner.'},
+ {d:'Nov 2026',t:'Northpoint website',st:'Pre-launch',p:'website',x:'Designed and built the Northpoint Finance site: no prices, no tracking, a free-call booking on every section. In final review before launch.'},
+ {d:'Nov 2026',t:'Portfolio goes live',st:'Live',p:'portfolio',x:'Launched this site on its own domain, with a contact form in place of a public email address.'},
+ {d:'2026',t:'Agent team grows to 14',st:'In progress',p:'northpoint',x:'Northpoint went from four agents to fourteen, adding Quality, Legal and Compliance, a CFO, a Chief of Staff, a Tech Team and more.'},
+ {d:'2026',t:'Paper trading backtester',st:'In progress',p:'trading',x:'Finished the backtester that replays history through the live strategy code. Next: testing across market regimes before trusting any signal.'}
+];
+
+const TOOLS=['Python','Claude','Excel','Google Sheets','FastAPI','pandas','SQLite','HTML & CSS','GitHub','Microsoft 365'];
 /* ------------------------------ */
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -388,6 +492,27 @@ function cover(p,crop){
    if(k===2){b+=`<text x="${cx-48}" y="160" font-size="30" font-weight="800" letter-spacing="-1.6" fill="${c[3]}">THIS</text><text x="${cx-48}" y="190" font-size="30" font-weight="800" letter-spacing="-1.6" fill="${c[3]}">WEEK</text>`;for(let i=0;i<5;i++)b+=`<rect x="${cx-48}" y="${212+i*21}" width="22" height="12" rx="3" fill="${c[1]}"/><rect x="${cx-20}" y="${215+i*21}" width="${[60,48,64,40,54][i]}" height="6" rx="3" fill="${c[3]}" opacity=".5"/>`}
    b+='</g>'});
   b+=`<text x="34" y="436" font-size="56" font-weight="800" letter-spacing="-3.5" fill="${c[2]}">HALIFAX</text><text x="38" y="470" font-size="13" font-family="DM Mono,monospace" fill="${c[2]}" opacity=".8">MON → SUN · STORY SET</text>`;
+ }else if(p.id==='website'){
+  b+=`<rect width="400" height="500" fill="${c[0]}"/><g transform="rotate(-4 200 230)"><rect x="44" y="64" width="312" height="300" rx="12" fill="#000" opacity=".18" transform="translate(10 12)"/><rect x="44" y="64" width="312" height="300" rx="12" fill="${c[1]}"/><rect x="44" y="64" width="312" height="34" rx="12" fill="${c[0]}" opacity=".08"/>`;
+  [0,1,2].forEach(k=>{b+=`<circle cx="${66+k*16}" cy="81" r="5" fill="${c[0]}" opacity=".28"/>`});
+  b+=`<rect x="128" y="74" width="170" height="14" rx="7" fill="${c[0]}" opacity=".08"/><circle cx="80" cy="128" r="12" fill="none" stroke="${c[0]}" stroke-width="2.5"/><path d="M80 118 L84 128 L80 138 L76 128Z" fill="${c[3]}"/><text x="100" y="133" font-size="13" font-weight="700" letter-spacing="-.3" fill="${c[0]}">NORTHPOINT</text>`;
+  [0,1,2].forEach(k=>{b+=`<rect x="${250+k*30}" y="125" width="22" height="6" rx="3" fill="${c[0]}" opacity=".25"/>`});
+  b+=`<text x="68" y="196" font-size="36" font-weight="800" letter-spacing="-2" fill="${c[0]}">Clear books.</text><text x="68" y="232" font-size="36" font-weight="800" letter-spacing="-2" fill="${c[0]}" opacity=".45">Less busywork.</text>`;
+  [0,1].forEach(k=>{b+=`<rect x="68" y="${254+k*14}" width="${[210,160][k]}" height="6" rx="3" fill="${c[0]}" opacity=".2"/>`});
+  b+=`<rect x="68" y="298" width="148" height="38" rx="19" fill="${c[0]}"/><text x="88" y="322" font-size="13" font-weight="600" fill="${c[1]}">Book a free call →</text></g>`;
+  b+=`<text x="36" y="446" font-size="40" font-weight="700" letter-spacing="-2.5" fill="${c[1]}">THE WEBSITE</text><text x="38" y="474" font-size="14" font-family="DM Mono,monospace" fill="${c[2]}">NORTHPOINTFINANCE.CA</text>`;
+ }else if(p.id==='portfolio'){
+  b+=`<rect width="400" height="500" fill="${c[3]}"/>`;
+  [[c[3],c[0],-10,96],['#171717','#ececec',0,150],[c[2],'#f4e7da',10,204]].forEach(([bg,fg,rot,x])=>{b+=`<g transform="rotate(${rot} ${x+70} 220)"><rect x="${x}" y="110" width="140" height="196" rx="14" fill="${bg}" stroke="${c[0]}" stroke-opacity=".15"/><text x="${x+16}" y="${150}" font-size="11" font-family="DM Mono,monospace" fill="${fg}" opacity=".7">ISSUE Nº 02</text><text x="${x+14}" y="${284}" font-size="64" font-weight="700" letter-spacing="-6" fill="${fg}">LE</text></g>`});
+  b+=`<circle cx="330" cy="92" r="10" fill="${c[1]}"/><text x="34" y="436" font-size="46" font-weight="700" letter-spacing="-3" fill="${c[0]}">PORTFOLIO</text><text x="38" y="470" font-size="13" font-family="DM Mono,monospace" fill="${c[0]}" opacity=".6">LIGHT · DARK · OXBLOOD</text>`;
+ }else if(p.id==='budget'){
+  b+=`<rect width="400" height="500" fill="${c[1]}"/>`;
+  for(let y=60;y<=340;y+=28)b+=`<line x1="30" x2="370" y1="${y}" y2="${y}" stroke="${c[0]}" stroke-opacity=".12"/>`;
+  for(let x=30;x<=370;x+=85)b+=`<line x1="${x}" x2="${x}" y1="60" y2="340" stroke="${c[0]}" stroke-opacity=".12"/>`;
+  b+=`<rect x="30" y="60" width="340" height="28" fill="${c[0]}"/><text x="40" y="79" font-size="12" font-family="DM Mono,monospace" fill="${c[1]}">PAYCHEQUE · PLAN · DEBT</text>`;
+  [150,128,104,82,62,44,28,14].forEach((h,k)=>{b+=`<rect x="${48+k*40}" y="${336-h}" width="24" height="${h}" rx="3" fill="${c[3]}" opacity="${(1-k*.08).toFixed(2)}"/>`});
+  b+=`<polyline points="60,300 100,288 140,270 180,250 220,226 260,200 300,170 340,136" fill="none" stroke="${c[2]}" stroke-width="4" stroke-linejoin="round"/><circle cx="340" cy="136" r="8" fill="${c[2]}"/><text x="230" y="124" font-size="22" font-weight="800" letter-spacing="-1" fill="${c[0]}">$0 DEBT</text>`;
+  b+=`<text x="34" y="420" font-size="44" font-weight="800" letter-spacing="-2.6" fill="${c[0]}">BUDGET</text><text x="34" y="460" font-size="44" font-weight="800" letter-spacing="-2.6" fill="${c[0]}">TEMPLATES</text><text x="36" y="486" font-size="12" font-family="DM Mono,monospace" fill="${c[0]}" opacity=".6">EXCEL · GOOGLE SHEETS</text>`;
  }else{
   b+=`<rect width="400" height="500" fill="${c[0]}"/><circle cx="292" cy="128" r="74" fill="${c[2]}"/><text x="292" y="140" text-anchor="middle" font-size="34" font-weight="700" letter-spacing="-1.5" fill="${c[1]}">7:00</text>`;
   [[36,226,226,'Morning brief ready',1],[110,290,250,'3 meetings · 1 draft',0],[36,354,196,'Reminder set',1]].forEach(([x,y,w,t,d])=>{b+=`<rect x="${x}" y="${y}" width="${w}" height="48" rx="24" fill="${d?c[1]:c[3]}"/><text x="${x+22}" y="${y+30}" font-size="17" font-weight="600" letter-spacing="-.5" fill="${d?c[3]:c[1]}">${t}</text>`});
@@ -403,6 +528,8 @@ function portrait(){
 }
 
 /* ---------- shared blocks ---------- */
+function badge(s){return `<span class="bdg" data-s="${s}">${s}</span>`}
+function onCol(h){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150?'#1a1a1a':'#fff'}
 function formBtn(t){return FORM?`<a class="btn" href="${FORM}" target="_blank" rel="noopener">${t}</a>`:`<span class="btn o" aria-disabled="true">Contact form coming soon</span>`}
 function roll(t){let k=0;return t.split(' ').map(w=>'<span class="w">'+[...w].map(c=>`<span class="ch" style="--i:${k++}"><span>${c}</span><span>${c}</span></span>`).join('')+'</span>').join(' ')}
 function cta(h,audit=true){return `<section class="deep cta"><h2 class="h-l rv">${h}</h2><div class="btns rv"><a class="btn" href="#contact">Contact me</a></div>${audit?`<div class="sm rv"><span>Not sure what to automate?</span><a href="#audit">Book a free Automation Audit →</a></div>`:''}</section>`}
@@ -410,26 +537,31 @@ function cta(h,audit=true){return `<section class="deep cta"><h2 class="h-l rv">
 /* ---------- views ---------- */
 const V={
  home:()=>`
- <section class="hero"><div class="pt">${portrait()}</div><div class="hn"><h1 data-type="Louis|Esangbedo"></h1><p class="rv">Finance & AI automation</p></div></section>
- <section class="stm grad"><h2 class="rv"><span>Reconciliations,</span><span>Automations,</span><span>Agents,</span><span>Dashboards.</span></h2><div class="btns rv"><a class="btn" href="#about">About me</a><a class="btn" href="#work">My work</a></div></section>
+ <section class="hero"><div class="pt">${portrait()}</div><div class="hn"><h1 data-type="Louis|Esangbedo"></h1><p class="rv">Finance, AI automation & websites</p></div></section>
+ <section class="stm grad"><h2 class="rv"><span>Reconciliations,</span><span>Automations,</span><span>Agents,</span><span>Dashboards,</span><span>Websites.</span></h2><div class="btns rv"><a class="btn" href="#about">About me</a><a class="btn" href="#work">My work</a></div></section>
+ <section class="stats" aria-label="At a glance">${[[P.length,'Projects in the portfolio'],[14,'Agent roles at Northpoint'],[P.filter(p=>p.cat==='websites').length,'Websites built'],[7,'Years in Canadian banking']].map(([n,l])=>`<div class="rv"><b class="cnt" data-n="${n}">${n}</b><span>${l}</span></div>`).join('')}</section>
  <section class="feat"><div class="fl"><div class="rv"><h2 class="h-l">Featured<br>work</h2><p>Every project starts with one slow, repeating task. Then I build a system around it, and keep a person on every decision that matters.</p><a class="btn" href="#work">All work</a></div></div>
- <div class="frs">${P.map((p,i)=>`<div class="fr rv"><span class="fn">${pad(i+1)}</span><a class="fc" href="#${p.id}"><span class="ft">${cover(p)}</span><span class="fx"><b>${p.name}</b><i>${p.type} · ${p.year}</i></span><span class="fa" aria-hidden="true">→</span></a></div>`).join('')}</div></section>
+ <div class="frs">${P.map((p,i)=>`<div class="fr rv"><span class="fn">${pad(i+1)}</span><a class="fc" href="#${p.id}"><span class="ft">${cover(p)}</span><span class="fx"><b>${p.name}</b><i>${p.type} · ${p.year} ${badge(p.st)}</i></span><span class="fa" aria-hidden="true">→</span></a></div>`).join('')}</div></section>
+ <section class="log" aria-labelledby="logt"><div class="top"><div><span class="lbl">Now building</span><h2 id="logt" class="h-l rv" style="margin-top:14px">Latest<br>updates</h2></div><a class="btn o rv" href="#work">See all work</a></div>
+ <ol class="lg">${LOG.map((e,i)=>`<li class="rv"><details${i?'':' open'}><summary><span class="lbl">${e.d}</span><b>${e.t}</b>${badge(e.st)}<span class="pm" aria-hidden="true">+</span></summary><div class="bd"><span></span><div><p>${e.x}</p><a href="#${e.p}">Open the project →</a></div></div></details></li>`).join('')}</ol></section>
  ${cta('Have a process to automate?',false)}`,
 
  work:()=>`
  <section class="work grad"><h1 class="h-xl tc" data-type="My work"></h1>
- <ul class="wl">${P.map((p,i)=>`<li class="rv"><a href="#${p.id}" data-p="${p.id}"><span class="wt" aria-hidden="true">${roll(p.name)}</span><span class="sr">${p.name}</span><span class="wm">${pad(i+1)} — ${p.type} · ${p.year}</span></a></li>`).join('')}</ul></section>
+ <div class="flt rv" role="group" aria-label="Filter projects">${CATS.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k==='all'}">${l}<sup>${k==='all'?P.length:P.filter(p=>p.cat===k).length}</sup></button>`).join('')}</div>
+ <p class="fcount" id="fcount" aria-live="polite">Showing all ${P.length} projects</p>
+ <ul class="wl" style="margin-top:56px">${P.map((p,i)=>`<li class="rv" data-c="${p.cat}"><a href="#${p.id}" data-p="${p.id}"><span class="wt" aria-hidden="true">${roll(p.name)}</span><span class="sr">${p.name}, ${p.st}</span><span class="wm">${pad(i+1)} — ${p.type} · ${p.year} ${badge(p.st)}</span></a></li>`).join('')}</ul></section>
  ${cta('Have a process to automate?')}`,
 
  about:()=>{const col=(ids,dn)=>{const items=ids.map((id,k)=>{const p=byId(id);return `<a href="#${p.id}" style="--ar:${k%2?'4/5':'3/4'}" tabindex="-1">${cover(p)}</a>`}).join('');return `<div class="mqc${dn?' dn':''}" aria-hidden="true"><div class="tr">${items}${items}</div></div>`};
  return `
  <section class="ab"><div class="abt"><span class="lbl">About me</span><p class="lead rv">I'm Louis Esangbedo, a senior finance analyst in Halifax who builds AI agents and automations for finance work.</p><p class="lead rv">Seven years in Canadian banking taught me where the hours go: keying, chasing, reconciling and re-checking. I lead a team of four analysts, review their work and reconciliations, and I build tools that take the repeatable part away. BBA in Accounting, Cape Breton University. CFA Level I candidate.</p><div class="btns rv"><a class="btn" href="#work">My work</a><a class="btn o" href="#contact">Contact me</a></div></div>
- <div class="mq">${col(['northpoint','events','invoice','assistants'],0)}${col(['trading','assistants','northpoint','events','invoice'],1)}</div></section>
- <section class="wid"><div class="fan" id="fan">${P.map((p,i)=>`<div class="fcd" style="--x:${(i-2)*72}px;--y:${Math.abs(i-2)*12}px;--r:${(i-2)*7}deg;z-index:${i===2?5:5-Math.abs(i-2)}">${cover(p)}</div>`).join('')}</div>
- <div><h2 class="h-l rv">What I do</h2><ul class="svc">${[['Finance automation','Invoice intake, reminders, and the spreadsheets that should update themselves.'],['AI agents','Claude agents that research, draft and route work, with a person approving what goes out.'],['Books & reconciliations','Clean books and balanced accounts, reviewed the way a bank team lead reviews them.'],['Dashboards & tools','Python, FastAPI and Chart.js dashboards that show the numbers that matter.']].map((s,i)=>`<li class="rv"><span class="n">${pad(i+1)}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('')}</ul></div></section>
+ <div class="mq">${col(['northpoint','events','website','invoice','assistants'],0)}${col(['trading','budget','portfolio','northpoint','events'],1)}</div></section>
+ <section class="wid"><div class="fan" id="fan">${(()=>{const m=(P.length-1)/2;return P.map((p,i)=>{const o=i-m;return `<div class="fcd" style="--x:${(o*46).toFixed(0)}px;--y:${(Math.abs(o)*9).toFixed(0)}px;--r:${(o*5.5).toFixed(1)}deg;z-index:${10-Math.ceil(Math.abs(o))}">${cover(p)}</div>`}).join('')})()}</div>
+ <div><h2 class="h-l rv">What I do</h2><ul class="svc">${[['Finance automation','Invoice intake, reminders, and the spreadsheets that should update themselves.'],['AI agents','Claude agents that research, draft and route work, with a person approving what goes out.'],['Websites','Fast, hand-built sites with no tracking and a clear next step for every visitor, from a one-page portfolio to a small business site.'],['Books & reconciliations','Clean books and balanced accounts, reviewed the way a bank team lead reviews them.'],['Dashboards & tools','Python dashboards and Excel or Google Sheets templates that show the numbers that matter.']].map((s,i)=>`<li class="rv"><span class="n">${pad(i+1)}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('')}</ul></div></section>
  <section class="prc"><h2 class="h-l rv">How we work together</h2><div class="pcs" id="pcs">${[['Talk','A short free call about the work that eats your week, and what good would look like.'],['Map','I map the process, then agree the scope and timeline with you before anything is built.'],['Build','I build it, test it on your real data, and hand it over with notes your team can follow.']].map((s,i)=>`${i?'<div class="ar" aria-hidden="true">⟶</div>':''}<div class="pc${i?'':' on'}"><span class="lbl">${pad(i+1)}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div></section>
- <section class="tls"><span class="lbl">Tools</span><h2 class="h-m" id="cyc" aria-label="I work in Python, Claude, Excel, FastAPI, pandas, SQLite, GitHub and Microsoft 365">I work in <span class="cy"></span><span class="caret"></span></h2>
- <div class="stage" id="stage">${['Python','Claude','Excel','FastAPI','pandas','SQLite','GitHub','Microsoft 365'].map((t,i)=>`<span class="pill ${'abc'[i%3]}">${t}</span>`).join('')}</div></section>
+ <section class="tls"><span class="lbl">Tools</span><h2 class="h-m" id="cyc" aria-label="I work in ${TOOLS.join(', ')}">I work in <span class="cy"></span><span class="caret"></span></h2>
+ <div class="stage" id="stage">${TOOLS.map((t,i)=>`<span class="pill ${'abc'[i%3]}">${t}</span>`).join('')}</div></section>
  ${cta("Let's automate your week.")}`},
 
  contact:()=>`
@@ -439,6 +571,11 @@ const V={
  <div class="csg"><h2 id="cst" class="rv">Not sure what to automate?</h2><p class="rv">Book 30 minutes with me before you commit to anything. I look at how the work gets done today, tell you honestly what is worth automating and what isn't, and map out what to do next. You leave with clarity, not a sales pitch.</p></div>
  <div class="px rv"><div><span class="big">Free</span><span class="dur">30 minutes<br>one to one</span></div>${formBtn('Book your audit ↗')}</div>
  <p class="note rv">To book, send the contact form with a line about your business and two times that suit you.</p>
+ <div class="calc rv" id="calc"><form class="cin" aria-label="Time-back calculator" onsubmit="return false"><span class="lbl">How much time could you get back?</span>
+  ${[['inv','Invoices handled a month',0,400,10,120,''],['min','Minutes to key in each one',1,20,1,6,' min'],['wk','Hours a week chasing and reconciling',0,20,1,4,' h'],['sh','Share a good automation takes away',20,80,5,60,'%']].map(([id,l,mn,mx,st,v,u])=>`<label><span class="row"><span>${l}</span><output id="o-${id}">${v}${u}</output></span><input type="range" id="c-${id}" min="${mn}" max="${mx}" step="${st}" value="${v}" data-u="${u}"></label>`).join('')}
+ </form>
+ <div class="cout" aria-live="polite"><span class="lbl">Time back, roughly</span><span class="big" id="c-h">0</span><span class="u">hours a month</span><div class="yr"><div><b id="c-y">0</b>hours a year</div><div><b id="c-d">0</b>working days</div></div></div></div>
+ <p class="note rv">A rough estimate from your own numbers, not a promise. The free audit gives you a real one.</p>
  <p class="lbl" style="margin-top:80px">What we cover</p>
  <ul class="cov">${[['Audit','An honest look at where your hours go: invoices, reconciliations, reporting and follow-ups.'],['Priorities','Which tasks are worth automating first, which are not, and why.'],['Approach','What the automation would look like, the tools involved, and where a person stays in control.'],['Next steps','A clear scope you can take anywhere, with no obligation to work with me.']].map((s,i)=>`<li class="rv"><span class="lbl">${pad(i+1)}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ul>
  <div class="wh"><div class="rv"><h3>Who it's for</h3><p>Small business owners, bookkeepers and finance teams who know something takes too long but are not sure what can be done about it.</p><p>Already know what you need? Skip the audit and <a href="#contact" data-top>send me a message</a> to start a project.</p></div>
@@ -448,9 +585,9 @@ const V={
  return `
  <section class="pj"><a class="back" href="#work">← All work</a><div class="pno lbl"><span>Project</span><span>${pad(i+1)}</span></div><h1 data-type="${p.name}"></h1>
  <p class="intro rv">${p.intro}</p>
- <div class="meta rv"><div><span class="lbl">My role</span><p>${p.role}</p></div><div><span class="lbl">Type · Year</span><p>${p.type} · ${p.year}</p></div><div><span class="lbl">Stack</span><p>${p.stack.join(', ')}</p></div></div></section>
+ <div class="meta rv"><div><span class="lbl">My role</span><p>${p.role}</p></div><div><span class="lbl">Type · Year · Status</span><p>${p.type} · ${p.year} ${badge(p.st)}</p></div><div><span class="lbl">Stack</span><p>${p.stack.join(', ')}</p></div></div></section>
  <section class="band" style="background:${c[0]};color:${p.bt}"><h2 class="rv"><span>${p.band[0]}</span><span>${p.band[1]}</span></h2></section>
- <section class="pal"><h2 class="h-m rv">Palette</h2><p class="rv">${p.palP}</p><div class="sw rv">${c.map((h,k)=>`<div style="background:${h};color:${['#fffdf8','#f6f3ee','#fff3a8','#ffffff','#f5f5f5','#f2efe6','#e9e2d4','#cdbdf5','#9fe0c4','#3ddc84','#ff8a65'].includes(h)?'#1a1a1a':'#fff'}"><b>${p.cn[k]}</b>${h.toUpperCase()}</div>`).join('')}</div></section>
+ <section class="pal"><h2 class="h-m rv">Palette</h2><p class="rv">${p.palP}</p><div class="sw rv">${c.map((h,k)=>`<div style="background:${h};color:${onCol(h)}"><b>${p.cn[k]}</b>${h.toUpperCase()}</div>`).join('')}</div></section>
  <section class="how"><div><h2 class="h-m rv">${p.howT}</h2>${p.how.map(t=>`<p class="rv">${t}</p>`).join('')}<ol class="steps rv">${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div><div class="hc rv">${cover(p)}</div></section>
  <section class="gal-s" aria-label="Gallery"><div class="gh"><h2 class="h-m">Gallery</h2><div class="gb"><button data-g="-1" aria-label="Scroll gallery left">←</button><button data-g="1" aria-label="Scroll gallery right">→</button></div></div>
  <div class="gal" id="gal" tabindex="0">
@@ -467,17 +604,27 @@ const V={
 function typeIn(el){const t=el.dataset.type;el.setAttribute('aria-label',t.replace('|',' '));el.innerHTML='<span aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>';const s=el.firstChild;
  const put=n=>{s.innerHTML=t.slice(0,n).replace('|','<br>')};if(RM){put(t.length);return}let i=0;const go=()=>{put(++i);if(i<t.length)T.push(setTimeout(go,t.length>16?45:70))};T.push(setTimeout(go,300))}
 let io;
-function observe(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='stage')layoutPills()}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+function observe(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='stage')layoutPills();const cn=e.target.querySelector&&e.target.querySelector('.cnt');if(cn)countUp(cn)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
  $$('.rv,#fan,#stage').forEach((el,k)=>{el.style.transitionDelay=el.classList.contains('rv')?`${(k%4)*70}ms`:'';io.observe(el)})}
 function layoutPills(){const st=$('#stage');if(!st)return;const W=st.clientWidth,ps=$$('.pill',st),r=rnd(3);let x=10+r()*40,row=0;
  ps.forEach((el,i)=>{const w=el.offsetWidth;if(x+w>W-8){row++;x=10+r()*60}el.style.left=x+'px';el.style.bottom=row*52+'px';el.style.setProperty('--r',(r()*14-7).toFixed(1)+'deg');el.style.setProperty('--d',(i*.13)+'s');x+=w+8+r()*30});
  st.style.height=Math.max(220,(row+1)*52+150)+'px'}
-function cycle(){const el=$('#cyc .cy');if(!el)return;const words=['Python','Claude','Excel','FastAPI','pandas','SQLite','GitHub','Microsoft 365'];let w=0,i=0,del=false;
+function cycle(){const el=$('#cyc .cy');if(!el)return;const words=TOOLS;let w=0,i=0,del=false;
  const tick=()=>{const t=words[w];if(!del){el.textContent=t.slice(0,++i);if(i===t.length){del=true;T.push(setTimeout(tick,1500));return}}else{el.textContent=t.slice(0,--i);if(i===0){del=false;w=(w+1)%words.length}}T.push(setTimeout(tick,del?40:85))};
  if(RM)el.textContent=words.join(', ');else tick()}
 function proc(){const cs=$$('#pcs .pc');if(!cs.length||RM)return;let k=0;T.push(setInterval(()=>{cs[k].classList.remove('on');k=(k+1)%cs.length;cs[k].classList.add('on')},1900))}
 function gallery(){const g=$('#gal');if(!g)return;const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.offsetWidth+16),behavior:RM?'auto':'smooth'})};
  $$('[data-g]').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.g)));g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}})}
+
+function filters(){const bs=$$('[data-f]');if(!bs.length)return;const out=$('#fcount');
+ bs.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));let n=0;
+  $$('.wl li').forEach(li=>{const show=f==='all'||li.dataset.c===f;li.classList.toggle('hide',!show);li.querySelector('a').tabIndex=show?0:-1;if(show)n++});
+  out.textContent=f==='all'?`Showing all ${n} projects`:`Showing ${n} of ${P.length} projects`}))}
+function countUp(el){const n=+el.dataset.n;if(RM){el.textContent=n;return}const t0=performance.now(),D=1200;const st=now=>{const k=Math.min(1,(now-t0)/D);el.textContent=Math.round((1-Math.pow(1-k,3))*n);if(k<1)requestAnimationFrame(st)};el.textContent=0;requestAnimationFrame(st)}
+function calc(){const c=$('#calc');if(!c)return;const g=id=>+$('#c-'+id).value;
+ const upd=()=>{$$('input[type=range]',c).forEach(i=>{i.style.setProperty('--v',((i.value-i.min)/(i.max-i.min)*100)+'%');$('#o-'+i.id.slice(2)).textContent=(+i.value).toLocaleString()+i.dataset.u});
+  const m=(g('inv')*g('min')/60+g('wk')*52/12)*g('sh')/100;$('#c-h').textContent=Math.round(m).toLocaleString();$('#c-y').textContent=Math.round(m*12).toLocaleString();$('#c-d').textContent=Math.round(m*12/7.5).toLocaleString()};
+ c.addEventListener('input',upd);upd()}
 
 /* cursor preview on the work list */
 const pv=$('#pv'),vc=$('#vc');let mx=-300,my=-300,px=-300,py=-300,hov=false,raf=0;
@@ -491,7 +638,7 @@ function render(){T.forEach(clearTimeout);T=[];pv.classList.remove('show');hov=f
  let r=location.hash.slice(1)||'home';const audit=r==='audit';if(audit)r='contact';const p=byId(r);if(!p&&!V[r]||r==='project')r='home';
  app.innerHTML=p?V.project(p):V[r]();document.title=p?`${p.name} — Louis Esangbedo`:TITLES[r];
  $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(p?'work':r)));
- $$('[data-type]',app).forEach(typeIn);$$('[data-top]',app).forEach(l=>l.addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'})));observe();cycle();proc();gallery();workHover();
+ $$('[data-type]',app).forEach(typeIn);$$('[data-top]',app).forEach(l=>l.addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'})));observe();cycle();proc();gallery();workHover();filters();calc();
  $('#nav').classList.remove('open');$('#mb').textContent='Menu';$('#mb').setAttribute('aria-expanded','false');
  if(audit)setTimeout(()=>$('#consult').scrollIntoView({behavior:'auto'}),40);else scrollTo(0,0)}
 addEventListener('hashchange',render);
